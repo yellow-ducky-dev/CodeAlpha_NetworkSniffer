@@ -1,0 +1,5 @@
+alert icmp any any -> $HOME_NET any (msg:"LAB ICMP ping flood"; itype:8; threshold:type both, track by_src, count 20, seconds 10; sid:1000001; rev:1;)
+alert tcp any any -> $HOME_NET any (msg:"LAB TCP SYN port scan"; flags:S; threshold:type both, track by_src, count 20, seconds 10; sid:1000002; rev:1;)
+alert tcp any any -> $HOME_NET 22 (msg:"LAB SSH brute force"; flags:S; threshold:type both, track by_src, count 5, seconds 60; sid:1000003; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB SQL injection attempt"; flow:to_server,established; http.uri; content:"union"; nocase; content:"select"; nocase; distance:0; sid:1000004; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB directory traversal"; flow:to_server,established; http.uri.raw; content:"../"; sid:1000005; rev:1;)

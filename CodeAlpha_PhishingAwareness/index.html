@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spot the phish</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef2f5;--fg:#14222e;--card:#fff;--line:#b9c6d0;--flag:#b4233c;--ok:#17714a}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1b25;--fg:#e4edf3;--card:#182a38;--line:#3b5264;--flag:#ff8092;--ok:#6dd3a4}}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,serif;max-width:44rem;margin:auto;padding:1.5rem}
+h1,h2,button,.mail{font-family:"Trebuchet MS",sans-serif}h2{margin-top:2.5rem;border-bottom:2px solid var(--line)}
+.mail{background:var(--card);border:1px solid var(--line);padding:1rem}
+button{font-size:1rem;background:var(--card);color:var(--fg);border:1px solid var(--line);padding:.4rem .8rem;margin:.2rem;cursor:pointer}
+mark{background:none;color:inherit;cursor:pointer;text-decoration:underline dotted}mark.on{color:var(--flag);font-weight:bold}
+.good{color:var(--ok)}.bad{color:var(--flag)}
+</style>
+<h1>Spot the phish</h1>
+<p>Phishing is a message that pretends to be from someone you trust so you will give away a password, money or access.</p>
+<h2>Practice: tap the four warning signs</h2>
+<div class="mail">
+<p>From: IT Support &lt;<mark data-w="Lookalike domain: the digit 1 replaces the letter l.">help@examp1e-support.com</mark>&gt;</p>
+<p><mark data-w="Generic greeting.">Dear user,</mark></p>
+<p><mark data-w="Pressure and threats stop you from thinking.">Your mailbox will be deleted in 2 hours.</mark></p>
+<p><mark data-w="The visible text can hide a different address. Hover or long-press to check.">Click here to keep your account</mark></p>
+</div><p id="why" aria-live="polite"></p>
+<h2>Fake websites</h2>
+<ul><li>Read the domain from the right: <code>mybank.com.login-check.net</code> belongs to <code>login-check.net</code>.</li>
+<li>A padlock only means the connection is encrypted. Phishing sites have it too.</li>
+<li>If your password manager will not autofill, stop and check the address.</li></ul>
+<h2>Social engineering tactics</h2>
+<ul><li>Urgency and fear: “act now or lose access”.</li><li>Authority: a “boss” asking for gift cards or a transfer.</li>
+<li>Smishing and vishing: the same tricks by text or phone.</li><li>Pretexting: an invented story, such as a support agent who “needs” your code.</li></ul>
+<h2>Real cases</h2>
+<ul><li>2013–2015: a fraudster posing as a hardware supplier sent fake invoices that took about $100 million from Google and Facebook.</li>
+<li>2016: John Podesta’s email account was breached after a fake Google security alert.</li>
+<li>2020: Twitter staff were phoned by attackers posing as IT, leading to takeovers of high-profile accounts.</li></ul>
+<h2>Protect yourself</h2>
+<ul><li>Turn on multi-factor authentication, ideally passkeys or security keys.</li><li>Use a password manager.</li>
+<li>Verify requests through a number or site you already know.</li><li>Never share one-time codes.</li>
+<li>If you clicked: change the password, sign out other sessions, tell IT, and call your bank if money is involved.</li></ul>
+<h2>Quiz</h2><div id="quiz"></div><p id="score" aria-live="polite"></p>
+<script>
+document.querySelectorAll("mark").forEach(m=>{m.tabIndex=0;m.onclick=()=>{m.classList.add("on");
+why.textContent=m.dataset.w+" ("+document.querySelectorAll("mark.on").length+" of 4 found)"};
+m.onkeydown=e=>{if(e.key==="Enter")m.onclick()}});
+const Q=[["A caller from “your bank” asks for the code just texted to you.",["Read it out","Hang up and call the number on your card","Send it by text"],1],
+["Which site belongs to paypal.com?",["paypal.com.secure-id.net","secure-paypal.net","www.paypal.com"],2],
+["A padlock in the address bar means:",["The site is honest","The connection is encrypted","The site is government approved"],1],
+["Your manager emails asking for urgent gift cards. You should:",["Buy them","Reply to that email to confirm","Confirm in person or on a known number"],2],
+["The strongest protection against stolen passwords is:",["A passkey or security key","A longer username","Deleting old email"],0]];
+let right=0,done=0;
+Q.forEach(([q,o,a],i)=>{const d=document.createElement("div");d.innerHTML="<p><b>"+(i+1)+". "+q+"</b></p>";
+o.forEach((t,j)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{
+d.querySelectorAll("button").forEach(x=>x.disabled=true);const ok=j===a;right+=ok;done++;
+d.insertAdjacentHTML("beforeend",ok?'<p class="good">Correct.</p>':'<p class="bad">Not quite. Answer: '+o[a]+'</p>');
+if(done===Q.length)score.textContent="Score: "+right+" of "+Q.length};d.append(b)});quiz.append(d)});
+</script></html>
